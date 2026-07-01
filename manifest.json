@@ -1,0 +1,40 @@
+{
+  "name": "literatureagent",
+  "display_name": "LiteratureAgent",
+  "description": "MCP access to PubMed, Crossref, OpenAlex, Semantic Scholar, bioRxiv/medRxiv, and Unpaywall-style literature metadata for citation verification and evidence review.",
+  "version": "0.1.0",
+  "entry_point": "literatureagent",
+  "repository": "https://github.com/BaranziniLab/LiteratureAgent",
+  "license": "Apache-2.0",
+  "tools_count": 6,
+  "env_vars": [
+    {
+      "key": "LITERATURE_CONTACT_EMAIL",
+      "required": false,
+      "auto_propagate": true,
+      "description": "Contact email for APIs that request polite identification",
+      "secret": false
+    },
+    {
+      "key": "SEMANTIC_SCHOLAR_API_KEY",
+      "required": false,
+      "auto_propagate": false,
+      "description": "Optional Semantic Scholar API key",
+      "secret": true
+    },
+    {
+      "key": "LITERATURE_LOG_LEVEL",
+      "required": false,
+      "auto_propagate": true,
+      "default": "INFO",
+      "description": "Logging level",
+      "secret": false
+    }
+  ],
+  "skills": [
+    {
+      "name": "literature-evidence",
+      "description": "Use LiteratureAgent for scientific literature workflows, provenance, and guarded tool/API access."
+    }
+  ]
+}
