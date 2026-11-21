@@ -1,0 +1,108 @@
+{
+  "kit_spec": 1,
+  "service": "literature",
+  "service_title": "scholarly literature APIs",
+  "kind": "adapter",
+  "log_level_env": "LITERATURE_LOG_LEVEL",
+  "instructions": "LiteratureAgent is the one scholarly-API extension in Biorouter and replaces StructuredPaperSearchAgent. It is read only. Set LITERATURE_CONTACT_EMAIL so the services can identify the caller; Unpaywall refuses requests without it. Verify a citation against the source record before quoting it.",
+  "targets": [
+    {
+      "name": "openalex",
+      "title": "OpenAlex",
+      "base_url": "https://api.openalex.org",
+      "env_query": [
+        {
+          "param": "mailto",
+          "env": "LITERATURE_CONTACT_EMAIL"
+        }
+      ],
+      "get_routes": [
+        "/**"
+      ],
+      "examples": [
+        "/works"
+      ]
+    },
+    {
+      "name": "crossref",
+      "title": "Crossref REST API",
+      "base_url": "https://api.crossref.org",
+      "env_query": [
+        {
+          "param": "mailto",
+          "env": "LITERATURE_CONTACT_EMAIL"
+        }
+      ],
+      "get_routes": [
+        "/**"
+      ],
+      "examples": [
+        "/works"
+      ]
+    },
+    {
+      "name": "pubmed",
+      "title": "PubMed (NCBI E-utilities)",
+      "base_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+      "env_query": [
+        {
+          "param": "email",
+          "env": "LITERATURE_CONTACT_EMAIL"
+        }
+      ],
+      "get_routes": [
+        "/*.fcgi"
+      ],
+      "examples": [
+        "/esearch.fcgi"
+      ]
+    },
+    {
+      "name": "semantic_scholar",
+      "title": "Semantic Scholar Graph API",
+      "base_url": "https://api.semanticscholar.org/graph/v1",
+      "credential": {
+        "env": "SEMANTIC_SCHOLAR_API_KEY",
+        "scheme": "header",
+        "header_name": "x-api-key",
+        "required": false
+      },
+      "get_routes": [
+        "/**"
+      ],
+      "examples": [
+        "/paper/search"
+      ]
+    },
+    {
+      "name": "biorxiv",
+      "title": "bioRxiv and medRxiv API",
+      "base_url": "https://api.biorxiv.org",
+      "get_routes": [
+        "/**"
+      ],
+      "examples": [
+        "/details/biorxiv/2024-01-01/2024-01-02/0"
+      ]
+    },
+    {
+      "name": "unpaywall",
+      "title": "Unpaywall",
+      "base_url": "https://api.unpaywall.org/v2",
+      "env_query": [
+        {
+          "param": "email",
+          "env": "LITERATURE_CONTACT_EMAIL"
+        }
+      ],
+      "get_routes": [
+        "/**"
+      ],
+      "examples": [
+        "/10.1038/nature12373"
+      ]
+    }
+  ],
+  "id": "literatureagent",
+  "display_name": "LiteratureAgent"
+}

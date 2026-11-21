@@ -1,4 +1,4 @@
-from literatureagent.cli import main
+from literatureagent.server import main
 
 if __name__ == "__main__":
     main()

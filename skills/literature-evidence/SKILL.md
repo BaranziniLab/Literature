@@ -1,21 +1,35 @@
 ---
 name: literature-evidence
-description: Use LiteratureAgent when working with scientific literature data, APIs, local tools, provenance, or reproducibility checks from inside BioRouter.
-license: Apache-2.0
-user-invocable: false
+description: "How to call LiteratureAgent's tools to search scholarly sources and verify citations."
 ---
 
-# LiteratureAgent Skill
+# Calling LiteratureAgent
 
-Use this extension when a claim needs live literature metadata, DOI/PMID validation, citation freshness checks, or bibliographic provenance.
+This skill says how to call the LiteratureAgent extension's tools. For the method itself, use the BAAM skill `scientific-research`.
 
-## Operating rules
+## Tools
 
-- Start with `get_literatureagent_status` to confirm configured API targets, optional credentials, and command availability.
-- Use `list_literatureagent_api_targets` before constructing API paths.
-- Prefer read-only `GET` API calls while exploring.
-- Do not use mutation-capable API methods unless the user explicitly approves the exact platform, resource, and expected side effect.
-- Use `plan_literatureagent_command` before local or remote execution.
-- Do not run `run_literatureagent_command` unless the user has approved the exact command, arguments, working directory, and side effects.
-- Preserve accession IDs, DOIs, PMIDs, PMCID, versions, timestamps, file paths, command lines, and URLs in final reports.
-- Never print API tokens, passwords, bearer headers, cookies, SSH keys, or session secrets.
+- `literature_status`: shows which targets are configured, their routes and which settings are present. It never shows a value and makes no network call.
+- `literature_get`: reads from a target. It sends `GET`, or `POST` on routes declared as reads, and is marked read only, so Biorouter's Smart approval runs it without asking.
+
+## Targets
+
+| Target | Base URL | Credential | Reads | Writes |
+| --- | --- | --- | --- | --- |
+| `openalex` | `https://api.openalex.org` | none | GET `/**` | none |
+| `crossref` | `https://api.crossref.org` | none | GET `/**` | none |
+| `pubmed` | `https://eutils.ncbi.nlm.nih.gov/entrez/eutils` | none | GET `/*.fcgi` | none |
+| `semantic_scholar` | `https://api.semanticscholar.org/graph/v1` | `SEMANTIC_SCHOLAR_API_KEY` (header, optional) | GET `/**` | none |
+| `biorxiv` | `https://api.biorxiv.org` | none | GET `/**` | none |
+| `unpaywall` | `https://api.unpaywall.org/v2` | none | GET `/**` | none |
+
+## Rules
+
+- Call `literature_status` first. It shows which targets are configured and which
+  settings are missing, without showing any value.
+- Pass `path` relative to the target's base URL, for example `/works`. Put
+  query values in `query`, not in the path.
+- A full URL is accepted only on the target's own host. The extension refuses any
+  other host, so do not try to reach other services through it.
+- Never put a credential in a tool argument. The extension attaches it.
+- This extension is read only: it has no write tool.

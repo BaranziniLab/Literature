@@ -1,25 +1,25 @@
 {
   "name": "literatureagent",
   "display_name": "LiteratureAgent",
-  "description": "MCP access to PubMed, Crossref, OpenAlex, Semantic Scholar, bioRxiv/medRxiv, and Unpaywall-style literature metadata for citation verification and evidence review.",
-  "version": "0.1.0",
+  "description": "Search and read scholarly metadata from OpenAlex, Crossref, PubMed, Semantic Scholar, bioRxiv and medRxiv, and Unpaywall for citation checks and evidence review. Your Semantic Scholar key goes only to Semantic Scholar. Replaces StructuredPaperSearchAgent.",
+  "version": "0.2.0",
   "entry_point": "literatureagent",
   "repository": "https://github.com/BaranziniLab/LiteratureAgent",
   "license": "Apache-2.0",
-  "tools_count": 6,
+  "tools_count": 2,
   "env_vars": [
     {
       "key": "LITERATURE_CONTACT_EMAIL",
       "required": false,
       "auto_propagate": true,
-      "description": "Contact email for APIs that request polite identification",
+      "description": "Contact email sent to OpenAlex, Crossref, PubMed and Unpaywall, which ask for one (Unpaywall requires it)",
       "secret": false
     },
     {
       "key": "SEMANTIC_SCHOLAR_API_KEY",
       "required": false,
       "auto_propagate": false,
-      "description": "Optional Semantic Scholar API key",
+      "description": "Optional Semantic Scholar API key, sent only to api.semanticscholar.org",
       "secret": true
     },
     {
@@ -34,7 +34,7 @@
   "skills": [
     {
       "name": "literature-evidence",
-      "description": "Use LiteratureAgent for scientific literature workflows, provenance, and guarded tool/API access."
+      "description": "How to call LiteratureAgent's tools to search scholarly sources and verify citations."
     }
   ]
 }
