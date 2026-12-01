@@ -1,0 +1,170 @@
+{
+  "kit_provenance": 1,
+  "copyright": "Copyright 2026 Baranzini Lab, University of California, San Francisco",
+  "source": {
+    "origin": "in-house",
+    "upstreams": [
+      {
+        "kind": "package",
+        "repo": "PrefectHQ/fastmcp",
+        "display": "FastMCP",
+        "url": "https://github.com/PrefectHQ/fastmcp",
+        "path": null,
+        "commit": null,
+        "version": "4.2.3",
+        "licence": "Apache-2.0",
+        "copyright": null,
+        "copyright_note": "its LICENSE (the wheel's, read at 4.2.3 and 4.2.4, the same text) is the Apache License 2.0 with no holder named; its README credits Prefect as the team that builds it",
+        "credit": "Prefect",
+        "people": [],
+        "use": [
+          "dependency"
+        ],
+        "what": "Python dependency: the MCP server framework the adapter runs on",
+        "files": [],
+        "via": null,
+        "upstream_notice": false,
+        "owner": "external",
+        "taken": null
+      },
+      {
+        "kind": "package",
+        "repo": "encode/httpx",
+        "display": "HTTPX",
+        "url": "https://github.com/encode/httpx",
+        "path": null,
+        "commit": null,
+        "version": "0.28.1",
+        "licence": "BSD-3-Clause",
+        "copyright": "Copyright © 2019, [Encode OSS Ltd](https://www.encode.io/).",
+        "copyright_note": "licence read at 0.28.1, the wheel's LICENSE.md",
+        "credit": "Encode OSS Ltd",
+        "people": [],
+        "use": [
+          "dependency"
+        ],
+        "what": "Python dependency: the HTTP client the kit's safe_http sends every request with",
+        "files": [],
+        "via": null,
+        "upstream_notice": false,
+        "owner": "external",
+        "taken": null
+      },
+      {
+        "kind": "package",
+        "repo": "pydantic/pydantic",
+        "display": "Pydantic",
+        "url": "https://github.com/pydantic/pydantic",
+        "path": null,
+        "commit": null,
+        "version": "2.13.4",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2017 to present Pydantic Services Inc. and individual contributors.",
+        "copyright_note": "licence read at 2.13.4, the wheel's LICENSE",
+        "credit": "Pydantic Services Inc. and individual contributors",
+        "people": [],
+        "use": [
+          "dependency"
+        ],
+        "what": "Python dependency: the schemas of the tools' arguments",
+        "files": [],
+        "via": null,
+        "upstream_notice": false,
+        "owner": "external",
+        "taken": null
+      },
+      {
+        "kind": "package",
+        "repo": "modelcontextprotocol/python-sdk",
+        "display": "MCP Python SDK",
+        "name": "mcp",
+        "url": "https://github.com/modelcontextprotocol/python-sdk",
+        "path": null,
+        "commit": null,
+        "version": "2.3.0",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2024 Anthropic, PBC",
+        "copyright_note": "licence read at 2.3.0, the wheel's LICENSE (the PyPI package is mcp); its package metadata names Model Context Protocol a Series of LF Projects, LLC. as author",
+        "credit": "Anthropic, PBC",
+        "people": [],
+        "use": [
+          "dependency"
+        ],
+        "what": "Python dependency: the MCP types (mcp.types) the kit's tools return and annotate; FastMCP installs it",
+        "files": [],
+        "via": null,
+        "upstream_notice": false,
+        "owner": "external",
+        "taken": null
+      }
+    ],
+    "ideas_from": [],
+    "data_and_services": [
+      {
+        "kind": "service",
+        "name": "PubMed, through NCBI E-utilities",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+        "terms": "NLM does not claim the copyright on the abstracts in PubMed, though journal publishers or authors may, and NCBI places no restrictions on the molecular data it holds, though submitters may claim rights in theirs; scripts are to send E-utilities requests to eutils.ncbi.nlm.nih.gov, make no more than 3 requests a second, pass the tool and email parameters, run any series of more than 100 requests at weekends or between 9 pm and 5 am Eastern Time on weekdays, and make NCBI's disclaimer and copyright notice evident to their users (NCBI policies page, https://www.ncbi.nlm.nih.gov/home/about/policies/, read 2026-11-27)",
+        "credit": "National Center for Biotechnology Information, US National Library of Medicine",
+        "cite": null,
+        "how": "read at run time"
+      },
+      {
+        "kind": "service",
+        "name": "OpenAlex API",
+        "url": "https://openalex.org",
+        "terms": "OpenAlex releases every record under CC0, in the public domain; a free account's API key gets $1 of API usage a day and calls without a key get $0.10 a day, and the API takes up to 10 requests a second without a key and 30 with a free key (OpenAlex's help pages https://help.openalex.org/access/pricing.md, https://help.openalex.org/access/example-costs.md and https://help.openalex.org/api/authentication.md, read 2026-11-28)",
+        "credit": "OurResearch",
+        "cite": null,
+        "how": "read at run time"
+      },
+      {
+        "kind": "service",
+        "name": "Crossref REST API",
+        "url": "https://www.crossref.org",
+        "terms": "No sign-up is needed, almost none of the metadata is subject to copyright and it may be used for any purpose, though some abstracts may be under their publishers' or authors' copyright; the polite pool asks for a mailto address (Crossref REST API page, https://www.crossref.org/documentation/retrieve-metadata/rest-api/, read 2026-11-27)",
+        "credit": "Crossref",
+        "cite": null,
+        "how": "read at run time"
+      },
+      {
+        "kind": "service",
+        "name": "Semantic Scholar Graph API v1",
+        "url": "https://www.semanticscholar.org",
+        "terms": "The Allen Institute for Artificial Intelligence (AI2) grants a limited, non-exclusive, terminable licence to use the API to reach and display the data Semantic Scholar serves, which stay under the licences that come with them (such as CC BY-NC or ODC-BY) and, for third-party content, its owners' terms; users may not redistribute or sublicense the API or exceed or get around its rate limits, are to credit Semantic Scholar in material that draws on it, and are to cite The Semantic Scholar Open Data Platform in scientific publications whose results used it (Semantic Scholar API License Agreement, last updated May 17, 2023, https://www.semanticscholar.org/product/api/license, read 2026-11-28)",
+        "credit": "Allen Institute for AI",
+        "cite": "The Semantic Scholar Open Data Platform, the paper the API License Agreement asks scientific publications to cite (https://www.semanticscholar.org/paper/cb92a7f9d9dbcf9145e32fdfa0e70e2a6b828eb1)",
+        "how": "read at run time"
+      },
+      {
+        "kind": "service",
+        "name": "bioRxiv and medRxiv API (api.biorxiv.org)",
+        "url": "https://api.biorxiv.org",
+        "terms": "The API page states no terms of use; the metadata it returns for each preprint includes its license (https://api.biorxiv.org/, read 2026-11-28)",
+        "credit": "Cold Spring Harbor Laboratory",
+        "cite": null,
+        "how": "read at run time"
+      },
+      {
+        "kind": "service",
+        "name": "Unpaywall API v2",
+        "url": "https://unpaywall.org",
+        "terms": "Unpaywall runs on the OpenAlex database and gives the same data in its own record format; its REST API looks up one DOI a call, with an email address in the request, and its data feed is for subscribers (OpenAlex's help page https://help.openalex.org/access/unpaywall.md, read 2026-11-28); OpenAlex releases every record of that data under CC0 (https://help.openalex.org/access/pricing.md)",
+        "credit": "OurResearch",
+        "cite": null,
+        "how": "read at run time"
+      }
+    ],
+    "references": [],
+    "refused_sources": [],
+    "changes": null,
+    "built_with": "brxt-adapter-kit 1.1.0"
+  },
+  "contributors": [
+    {
+      "name": "Wanjun Gu",
+      "affiliation": "Baranzini Lab, UCSF",
+      "role": "author"
+    }
+  ]
+}
