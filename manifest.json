@@ -1,8 +1,8 @@
 {
   "name": "literatureagent",
-  "display_name": "LiteratureAgent",
+  "display_name": "Literature Search",
   "description": "Search and read scholarly metadata from OpenAlex, Crossref, PubMed, Semantic Scholar, bioRxiv and medRxiv, and Unpaywall for citation checks and evidence review. Your Semantic Scholar key goes only to Semantic Scholar. Replaces StructuredPaperSearchAgent.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "entry_point": "literatureagent",
   "repository": "https://github.com/BaranziniLab/LiteratureAgent",
   "license": "Apache-2.0",
@@ -36,5 +36,10 @@
       "name": "literature-evidence",
       "description": "How to call LiteratureAgent's tools to search scholarly sources and verify citations."
     }
-  ]
+  ],
+  "credits": {
+    "origin": "in-house",
+    "line": "Made by the Baranzini Lab (Wanjun Gu, UCSF).",
+    "curated_by": "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
+  }
 }

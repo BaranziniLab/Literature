@@ -3,9 +3,9 @@ name: literature-evidence
 description: "How to call LiteratureAgent's tools to search scholarly sources and verify citations."
 ---
 
-# Calling LiteratureAgent
+# Calling Literature Search
 
-This skill says how to call the LiteratureAgent extension's tools. For the method itself, use the BAAM skill `scientific-research`.
+This skill says how to call the Literature Search extension's tools. For the method itself, use the BAAM skill `scientific-research`.
 
 ## Tools
 
