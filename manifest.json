@@ -2,9 +2,9 @@
   "name": "literatureagent",
   "display_name": "Literature Search",
   "description": "Search and read scholarly metadata from OpenAlex, Crossref, PubMed, Semantic Scholar, bioRxiv and medRxiv, and Unpaywall for citation checks and evidence review. Your Semantic Scholar key goes only to Semantic Scholar. Replaces StructuredPaperSearchAgent.",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "entry_point": "literatureagent",
-  "repository": "https://github.com/BaranziniLab/LiteratureAgent",
+  "repository": "https://github.com/BaranziniLab/biorouter-literature",
   "license": "Apache-2.0",
   "tools_count": 2,
   "env_vars": [
