@@ -1,8 +1,10 @@
 # Literature Search
 
-Search and read scholarly metadata from OpenAlex, Crossref, PubMed, Semantic Scholar, bioRxiv and medRxiv, and Unpaywall for citation checks and evidence review. Your Semantic Scholar key goes only to Semantic Scholar. Replaces StructuredPaperSearchAgent.
+A Biorouter extension for scholarly literature.
 
-Current version: **0.2.1**
+Search and read scholarly metadata from OpenAlex, Crossref, PubMed, Semantic Scholar, bioRxiv and medRxiv, and Unpaywall for citation checks and evidence review. Your Semantic Scholar key goes only to Semantic Scholar. Replaces the former Structured Paper Search extension.
+
+Current version: **0.2.2**
 
 This is a Biorouter extension (a `.brxt` bundle) built on the BRXT adapter kit
 1.1.0. Install it from BAAM in Biorouter, or from a file:
@@ -10,6 +12,8 @@ This is a Biorouter extension (a `.brxt` bundle) built on the BRXT adapter kit
 ```bash
 biorouter extension install dist/literatureagent.brxt
 ```
+
+Releases are published at https://github.com/BaranziniLab/biorouter-literature/releases.
 
 ## Tools
 
