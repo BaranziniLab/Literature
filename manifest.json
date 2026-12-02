@@ -34,7 +34,7 @@
   "skills": [
     {
       "name": "literature-evidence",
-      "description": "How to call LiteratureAgent's tools to search scholarly sources and verify citations."
+      "description": "How to use Literature Search to retrieve scholarly metadata and check citation records."
     }
   ],
   "credits": {
