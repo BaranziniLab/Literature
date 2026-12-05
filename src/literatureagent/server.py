@@ -23,6 +23,7 @@ from literatureagent import __version__
 from literatureagent._kit.safe_http import SafeHttpClient
 from literatureagent._kit.spec import AdapterSpec, load_adapter_spec
 from literatureagent._kit.tools import build_server, make_client
+from literatureagent.literature_tools import register_literature_tools
 
 LOG_LEVEL_ENV = "LITERATURE_LOG_LEVEL"
 
@@ -33,7 +34,8 @@ def load_spec() -> AdapterSpec:
 
 
 def register_extra_tools(mcp: FastMCP, spec: AdapterSpec, http: SafeHttpClient) -> None:
-    """Typed tools for this service. None by default."""
+    """Register read-only scholarly metadata tools."""
+    register_literature_tools(mcp, spec, http)
 
 
 def create_server() -> FastMCP:
