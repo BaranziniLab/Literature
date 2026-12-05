@@ -24,7 +24,8 @@ making a network call.
   Use `literature_opencitations_citations`, `literature_openalex_citing`, or
   `literature_openalex_referenced` to follow citation relationships.
 - Use `literature_unpaywall_lookup` with one bare DOI for the provider's
-  open-access status and location metadata.
+  open-access status and, when available, the best reported location's host
+  type, license and version.
 
 Use public terms and identifiers. Leave private research, personal data, and
 credentials out of arguments. Configure settings through the extension.

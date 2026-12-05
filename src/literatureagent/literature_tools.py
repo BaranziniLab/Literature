@@ -17,6 +17,7 @@ Doi = Annotated[str, Field(min_length=7, max_length=200, description="Bare DOI, 
 ARXIV_ID = r"(?:[0-9]{4}\.[0-9]{4,5}|[a-z-]+(?:\.[A-Z]{2})?/[0-9]{7})(?:v[1-9][0-9]*)?"
 OPENALEX_FIELDS = "id,display_name,doi,publication_year,type,cited_by_count"
 SEMANTIC_FIELDS = "paperId,title,authors,externalIds,year,venue,isOpenAccess"
+NCBI_TOOL = "literatureagent"
 
 
 def matched(value, pattern, name):
@@ -78,18 +79,17 @@ def register_literature_tools(mcp, spec, http):
 
     def pubmed_search(query: Query, limit: Limit = 10):
         def request():
-            body = get("pubmed", "/esearch.fcgi", {"db": "pubmed", "term": query, "retmax": limit, "retmode": "json"})
+            body = get("pubmed", "/esearch.fcgi", {"db": "pubmed", "term": query, "retmax": limit,
+                                                  "retmode": "json", "tool": NCBI_TOOL})
             payload = md.obj(md.obj(body).get("esearchresult"))
             found = md.rows(payload.get("idlist"), "pubmed")
-            total = payload.get("count")
-            total = int(total) if isinstance(total, str) and re.fullmatch(r"[0-9]{1,12}", total) else None
             return md.collected("pubmed", [{"id": v} for v in found], lambda row: md.item("pubmed", row["id"]),
-                                limit=limit, total=total)
+                                limit=limit, total=md.record_count(payload.get("count")))
         return tools.run_request(http, request)
 
     def pubmed_summary(pmid: Annotated[str, Field(pattern=r"^[1-9][0-9]{0,11}$")]):
         def request():
-            body = get("pubmed", "/esummary.fcgi", {"db": "pubmed", "id": pmid, "retmode": "json"})
+            body = get("pubmed", "/esummary.fcgi", {"db": "pubmed", "id": pmid, "retmode": "json", "tool": NCBI_TOOL})
             return md.singleton("pubmed", md.obj(md.obj(body).get("result")).get(pmid), md.pubmed_summary)
         return tools.run_request(http, request)
 
@@ -112,7 +112,13 @@ def register_literature_tools(mcp, spec, http):
             if not 0 <= (end - start).days <= 7:
                 raise RequestRefused("Choose an ordered date range spanning at most seven days.")
             body = md.obj(get("biorxiv", f"/details/{server}/{start}/{end}/0"))
-            return md.collected("biorxiv", md.rows(body.get("collection"), "biorxiv"), md.preprint)
+            records = md.rows(body.get("collection"), "biorxiv")
+            messages = md.array(body.get("messages"))
+            page = md.obj(messages[0]) if messages else {}
+            total = md.record_count(page.get("total"))
+            if total is None:
+                raise RequestRefused("biorxiv: the provider did not report the total record count.")
+            return md.collected("biorxiv", records, md.preprint, total=total)
         return tools.run_request(http, request)
 
     def unpaywall_lookup(doi: Doi):
@@ -177,7 +183,7 @@ def register_literature_tools(mcp, spec, http):
             else:
                 matched(identifier, r"[1-9][0-9]{0,11}" if id_type == "pmid" else r"PMC[1-9][0-9]{0,11}", id_type)
             body = md.obj(get("ncbi_id_converter", "/articles/", {"ids": identifier, "idtype": id_type, "format": "json",
-                                                               "tool": "literatureagent"}))
+                                                               "tool": NCBI_TOOL}))
             return md.collected("ncbi_id_converter", md.rows(body.get("records"), "ncbi_id_converter"), md.ncbi_id)
         return tools.run_request(http, request)
 

@@ -1,6 +1,7 @@
 """Select public citation fields from bounded scholarly API responses."""
 
 from datetime import date
+import re
 from typing import Any
 from xml.etree import ElementTree
 
@@ -49,6 +50,14 @@ def rows(value: Any, service: str) -> list:
     return value
 
 
+def record_count(value: Any) -> int | None:
+    if type(value) is int and value >= 0:
+        return value
+    if isinstance(value, str) and re.fullmatch(r"[0-9]{1,12}", value):
+        return int(value)
+    return None
+
+
 def item(service, identifier, *, title=None, author=None, **fields):
     if type(identifier) not in (str, int) or not results.framed_label(str(identifier), 200):
         return None
@@ -58,9 +67,15 @@ def item(service, identifier, *, title=None, author=None, **fields):
 
 
 def collected(service, raw, transform, *, limit=MAX_ITEMS, total=None):
-    entries = [entry for source in raw[:limit] if (entry := transform(obj(source))) is not None]
-    return results.items_result(service, entries, truncated=len(raw) > limit or
-                                (type(total) is int and total > len(raw)))
+    page = raw[:limit]
+    entries = [entry for source in page if (entry := transform(obj(source))) is not None]
+    omitted = len(page) - len(entries)
+    result = results.items_result(service, entries, truncated=bool(
+        omitted or len(raw) > limit or (type(total) is int and total > len(raw))
+    ))
+    if omitted:
+        result["omitted_records"] = omitted
+    return result
 
 
 def singleton(service, raw, transform):
@@ -192,8 +207,9 @@ def atom_entries(body):
         projected = item("arxiv", identifier, title=entry.findtext(f"{atom}title"),
                          author=", ".join(filter(None, authors)), published=entry.findtext(f"{atom}published"),
                          updated=entry.findtext(f"{atom}updated"))
-        if projected is not None:
-            entries.append(projected)
+        if projected is None:
+            raise RequestRefused("arxiv: the Atom metadata feed contained a record without an identifier.")
+        entries.append(projected)
     return results.items_result("arxiv", entries)
 
 

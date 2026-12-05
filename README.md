@@ -68,7 +68,7 @@ request gate and bundled skill reference files require future kit work.
 ## Develop and release
 
 Local tests use invented fixtures. The GitHub workflows check the release rules,
-start the stdio server, verify the vendored kit and compare the bundle bytes.
+start the stdio server, verify the vendored kit and report the built bundle hash.
 The candidate uses BRXT adapter kit 1.2.1 and declares no minimum host version.
 
 ## Provenance and credits
