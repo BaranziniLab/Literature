@@ -1,14 +1,16 @@
 {
-  "kit_version": "1.1.0",
+  "kit_version": "1.2.1",
   "files": {
-    "src/literatureagent/_kit/__init__.py": "fc7b8bffffda1cebec197b58ebb219bec68ec73b824fe4af3606f9f73d53fa2a",
+    "src/literatureagent/_kit/__init__.py": "e40ed3bb5be109880806dcf68874406a9f73f27b0a38f92fafe52c495bbf2fed",
     "src/literatureagent/_kit/provenance.py": "587b1a4ec2f92843f7a377a2cedd9066bd03db28781e4fed9a0d7a15a88b0e7c",
-    "src/literatureagent/_kit/safe_http.py": "199197d7671c4edf05e35a49ed60d1a72bb2a11979bc25ecb4efda0b1e88166d",
-    "src/literatureagent/_kit/spec.py": "b5ca55ebb99f38a1ea932fcb3347bbde20a1c186b04a55bcb25e4596153ad797",
-    "src/literatureagent/_kit/tools.py": "5801e4a5d0f90edf9e91bd89f86a6b6e07fc7955bcb168221ce6dd7f99446bb3",
+    "src/literatureagent/_kit/results.py": "8fbf0e8ff30cc56c7e2c1f288aa01405ae513e763e657ffae76d207c6b4bc77b",
+    "src/literatureagent/_kit/safe_files.py": "635755a4f6ec6a9f5b04ceee57829291e88293e1e079eb6a9ebd7a71143d3c03",
+    "src/literatureagent/_kit/safe_http.py": "1cf56743420166b3b7031003ad0029449e5f97015ac9c58b7f022cbc142e9fb1",
+    "src/literatureagent/_kit/spec.py": "70f808d687e96981092c05e7db44174bfacc6d86d5e8bccc359ea9cf0ab6309d",
+    "src/literatureagent/_kit/tools.py": "65213d0c562609311c0fff884a64d142ebd4e045ff5d8aa5f99cff0ee43552e6",
     "tests/kit_testing/__init__.py": "952c691107878f8e29833a9d3c51dfbe1a986d8e3373b666ced0b21096e9481a",
-    "tests/kit_testing/echo_server.py": "ae0a9ae842e013779b3c05391d5073e37173ef1d772ba0551551b0cd1f4d66cf",
-    "tests/kit_testing/leak_suite.py": "3a6a0eb5bb40f9f35389267ff90d2257cd0b5931239b4d169072e3ffe7d7e186",
-    "tests/kit_testing/stdio_probe.py": "c84c6da4f0abb4356ea9488fafec388b1b05dc8a2a128ad7d654c42d85e429b9"
+    "tests/kit_testing/echo_server.py": "447be304f8ab100293ac4e1d76617b768d191ddf62428aac69269873b923054b",
+    "tests/kit_testing/leak_suite.py": "80c712400719b185795d72f1dcc17281294ca36edde5ef2729a2aba202ed2bde",
+    "tests/kit_testing/stdio_probe.py": "bfd79724ff96c176953b8fe6e99a38f31b0b822ffcd29e9ebcc1799bc88abc0e"
   }
 }
