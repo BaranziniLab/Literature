@@ -1,18 +1,18 @@
 {
   "name": "literatureagent",
   "display_name": "Literature Search",
-  "description": "Search and read scholarly metadata from OpenAlex, Crossref, PubMed, Semantic Scholar, bioRxiv and medRxiv, and Unpaywall for citation checks and evidence review. Your Semantic Scholar key goes only to Semantic Scholar. Replaces StructuredPaperSearchAgent.",
-  "version": "0.2.3",
+  "description": "Find public scholarly citation metadata, look up authors and organizations by identifier, trace citations, and check DOI open-access status.",
+  "version": "0.3.0",
   "entry_point": "literatureagent",
   "repository": "https://github.com/BaranziniLab/biorouter-literature",
   "license": "Apache-2.0",
-  "tools_count": 2,
+  "tools_count": 22,
   "env_vars": [
     {
       "key": "LITERATURE_CONTACT_EMAIL",
       "required": false,
       "auto_propagate": true,
-      "description": "Contact email sent to OpenAlex, Crossref, PubMed and Unpaywall, which ask for one (Unpaywall requires it)",
+      "description": "Contact email sent to OpenAlex, Crossref, PubMed, PMC ID Converter and Unpaywall. Unpaywall requires it.",
       "secret": false
     },
     {
@@ -26,7 +26,7 @@
       "key": "LITERATURE_LOG_LEVEL",
       "required": false,
       "auto_propagate": true,
-      "default": "INFO",
+      "default": "WARNING",
       "description": "Logging level",
       "secret": false
     }
@@ -34,7 +34,7 @@
   "skills": [
     {
       "name": "literature-evidence",
-      "description": "How to call LiteratureAgent's tools to search scholarly sources and verify citations."
+      "description": "Use Literature Search to retrieve public scholarly metadata and check citations."
     }
   ],
   "credits": {
